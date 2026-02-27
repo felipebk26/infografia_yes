@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>macOS  – Infografía</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0f4ff;
+    font-family: 'Nunito', sans-serif;
+    padding: 24px;
+  }
+
+  .poster {
+    max-width: 960px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.13);
+    border: 3px solid #e0e0e0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #0f3460 70%, #533483 100%);
+    padding: 40px 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 30%, rgba(120,80,255,0.3), transparent 60%),
+                radial-gradient(ellipse at 20% 80%, rgba(0,200,255,0.2), transparent 50%);
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero .os-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    color: #a5b4fc;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    color: white;
+    line-height: 1;
+    text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .hero h1 span { color: #a78bfa; }
+  .hero .tagline {
+    margin-top: 10px;
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .hero .version-pill {
+    display: inline-block;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: white;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-top: 14px;
+  }
+
+  /* emoji big decoration */
+  .hero-emoji {
+    font-size: 5rem;
+    margin-bottom: 10px;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.4));
+    display: block;
+  }
+
+  /* ── BODY ── */
+  .body { padding: 28px 30px 36px; }
+
+  /* section title */
+  .sec-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .sec-title .bubble {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  /* ── GRID LAYOUT ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  /* cards */
+  .card {
+    border-radius: 16px;
+    padding: 18px;
+    border: 2.5px solid;
+  }
+  .card p, .card li {
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: #374151;
+  }
+  .card ul { list-style: none; padding: 0; }
+  .card li { padding: 3px 0; }
+  .card li::before { margin-right: 6px; }
+
+  /* kernel */
+  .c-kernel { background: #faf5ff; border-color: #a855f7; }
+  .c-kernel .sec-title { color: #7c3aed; }
+  .c-kernel .bubble { background: #a855f7; color: white; }
+  .c-kernel li::before { content: '🔷'; }
+
+  /* procesos */
+  .c-proc { background: #fff7ed; border-color: #f97316; }
+  .c-proc .sec-title { color: #ea580c; }
+  .c-proc .bubble { background: #f97316; color: white; }
+  .c-proc li::before { content: '⚙️'; }
+
+  /* memoria */
+  .c-mem { background: #f0fdf4; border-color: #22c55e; }
+  .c-mem .sec-title { color: #16a34a; }
+  .c-mem .bubble { background: #22c55e; color: white; }
+  .c-mem li::before { content: '🟢'; }
+
+  /* archivos */
+  .c-fs { background: #fff1f2; border-color: #f43f5e; }
+  .c-fs .sec-title { color: #e11d48; }
+  .c-fs .bubble { background: #f43f5e; color: white; }
+  .c-fs li::before { content: '📁'; }
+
+  /* seguridad */
+  .c-sec { background: #fefce8; border-color: #eab308; }
+  .c-sec .sec-title { color: #ca8a04; }
+  .c-sec .bubble { background: #eab308; color: white; }
+  .c-sec li::before { content: '🔐'; }
+
+  /* licencia */
+  .c-lic { background: #eff6ff; border-color: #3b82f6; }
+  .c-lic .sec-title { color: #2563eb; }
+  .c-lic .bubble { background: #3b82f6; color: white; }
+  .c-lic li::before { content: '📄'; }
+
+  /* full-width cards */
+  .full { grid-column: 1 / -1; }
+
+  /* ── PRACTICAL SECTION ── */
+  .practical {
+    background: linear-gradient(135deg, #1e1b4b, #312e81);
+    border-radius: 20px;
+    padding: 22px 24px;
+    margin-bottom: 18px;
+    color: white;
+  }
+  .practical .prac-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: #c4b5fd;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .prac-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .prac-card {
+    background: rgba(255,255,255,0.08);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .prac-card h4 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .prac-card ul { list-style: none; padding: 0; }
+  .prac-card li {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.8);
+    padding: 2px 0;
+    line-height: 1.5;
+  }
+  .prac-card li::before { content: '→ '; color: #a78bfa; }
+
+  /* ── SELL IT section ── */
+  .sell-bar {
+    background: linear-gradient(90deg, #7c3aed, #2563eb, #0891b2);
+    border-radius: 16px;
+    padding: 18px 24px;
+    color: white;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .sell-bar h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+  }
+  .sell-bar p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+
+  /* ── USER TABLE ── */
+  .user-table-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2.5px solid #e5e7eb;
+    margin-bottom: 18px;
+  }
+  .user-table-wrap table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  .user-table-wrap thead th {
+    background: #1e1b4b;
+    color: white;
+    padding: 10px 14px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1rem;
+    text-align: left;
+  }
+  .user-table-wrap td {
+    padding: 9px 14px;
+    border-bottom: 1px solid #f3f4f6;
+    color: #374151;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+  .user-table-wrap tr:last-child td { border-bottom: none; }
+  .user-table-wrap tr:nth-child(even) td { background: #fafafa; }
+  .user-table-wrap .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .tag-user { background: #ede9fe; color: #5b21b6; }
+
+  /* ── VS / COMPETITORS ── */
+  .vs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .vs-card {
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+    border: 2px solid;
+  }
+  .vs-card .vs-icon { font-size: 2.2rem; margin-bottom: 6px; }
+  .vs-card h4 { font-family: 'Fredoka One', cursive; font-size: 1rem; margin-bottom: 6px; }
+  .vs-card p { font-size: 0.78rem; color: #555; line-height: 1.5; }
+  .vs-mac { background: #faf5ff; border-color: #a855f7; }
+  .vs-mac h4 { color: #7c3aed; }
+  .vs-win { background: #eff6ff; border-color: #3b82f6; }
+  .vs-win h4 { color: #2563eb; }
+  .vs-lin { background: #f0fdf4; border-color: #22c55e; }
+  .vs-lin h4 { color: #16a34a; }
+
+  /* ── COMPANIES ── */
+  .companies {
+    background: #f9fafb;
+    border-radius: 16px;
+    border: 2px solid #e5e7eb;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+  }
+  .companies .sec-title { color: #374151; }
+  .companies .bubble { background: #6b7280; color: white; }
+  .comp-pills {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+  }
+  .pill {
+    background: white;
+    border: 2px solid #d1d5db;
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #374151;
+    display: flex; align-items: center; gap: 5px;
+  }
+
+  /* footer */
+  .footer {
+    background: #1e1b4b;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 14px;
+    font-size: 0.8rem;
+  }
+  .footer b { color: #a78bfa; }
+
+  /* highlight box */
+  .highlight {
+    background: linear-gradient(135deg, #fef9c3, #fde68a);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    color: #78350f;
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+  .highlight b { color: #92400e; }
+
+  @media (max-width: 620px) {
+    .main-grid, .prac-grid, .vs-grid { grid-template-columns: 1fr; }
+    .full { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <span class="hero-emoji">🍎</span>
+      <div class="os-badge">Sistema Operativo · Investigación grupal</div>
+      <h1>mac<span>OS</span><br></h1>
+      <p class="tagline">El sistema operativo de Apple para Mac y MacBook</p>
+      <div class="version-pill">🌲 Versión 15 · Lanzado: Sept 2024</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- SELL IT -->
+    <div class="sell-bar">
+      <h3>🏆 ¿Por qué macOS Sequoia es el MEJOR sistema operativo?</h3>
+      <p>Seguridad sin igual + hardware y software del mismo fabricante + diseño que enamora + ecosistema Apple integrado. No es solo un SO, es una experiencia completa.</p>
+    </div>
+
+    <!-- PARTE TÉCNICA -->
+    <p style="font-family:'Fredoka One',cursive; font-size:1.5rem; color:#1e1b4b; margin-bottom:14px; text-align:center;">🔧 Parte Técnica (obligatoria)</p>
+
+    <div class="main-grid">
+
+      <!-- KERNEL -->
+      <div class="card c-kernel">
+        <div class="sec-title">
+          <div class="bubble">⚡</div> Tipo de Kernel
+        </div>
+        <ul>
+          <li>Kernel <b>XNU</b> (X is Not Unix)</li>
+          <li>Es un <b>kernel híbrido</b>: combina microkernel (Mach) + monolítico (BSD)</li>
+          <li>Corre sobre arquitectura <b>ARM64</b> (chips Apple Silicon M1/M2/M3/M4)</li>
+          <li>También compatible con Intel x86-64 (Macs antiguas)</li>
+          <li>Código fuente <b>parcialmente abierto</b> (Darwin)</li>
+        </ul>
+      </div>
+
+      <!-- PROCESOS -->
+      <div class="card c-proc">
+        <div class="sec-title">
+          <div class="bubble">⚙️</div> Gestión de Procesos
+        </div>
+        <ul>
+          <li><b>GCD (Grand Central Dispatch)</b>: distribuye tareas entre núcleos automáticamente</li>
+          <li>Soporte para <b>núcleos de eficiencia y rendimiento</b> (como en iPhone)</li>
+          <li>Multitarea real con <b>preemptive scheduling</b></li>
+          <li>App Nap: suspende apps inactivas para ahorrar batería 🔋</li>
+          <li>Monitor de actividad para ver procesos en tiempo real</li>
+        </ul>
+      </div>
+
+      <!-- MEMORIA -->
+      <div class="card c-mem">
+        <div class="sec-title">
+          <div class="bubble">🧠</div> Gestión de Memoria
+        </div>
+        <ul>
+          <li><b>Memoria Unificada</b> en Apple Silicon: CPU, GPU y RAM en el mismo chip</li>
+          <li>Sistema de <b>memoria virtual</b> con paginación</li>
+          <li><b>Compresión de memoria</b> automática antes de usar swap</li>
+          <li>Protección de memoria por proceso (sandboxing)</li>
+          <li>RAM mínima recomendada: <b>8 GB</b>, óptima 16 GB+</li>
+        </ul>
+      </div>
+
+      <!-- SISTEMA DE ARCHIVOS -->
+      <div class="card c-fs">
+        <div class="sec-title">
+          <div class="bubble">📂</div> Sistema de Archivos
+        </div>
+        <ul>
+          <li>Usa <b>APFS</b> (Apple File System) desde 2017</li>
+          <li>APFS es optimizado para <b>SSDs y Flash</b></li>
+          <li>Soporta <b>snapshots, clonación instantánea</b> y cifrado nativo</li>
+          <li>Journaling para recuperación ante fallos</li>
+          <li>Compatible también con HFS+, exFAT, FAT32, NTFS (lectura)</li>
+        </ul>
+      </div>
+
+      <!-- SEGURIDAD -->
+      <div class="card c-sec full">
+        <div class="sec-title">
+          <div class="bubble">🛡️</div> Seguridad
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px;">
+          <ul>
+            <li><b>Gatekeeper</b>: solo apps firmadas por Apple pueden instalarse</li>
+            <li><b>SIP</b> (System Integrity Protection): protege archivos del sistema</li>
+          </ul>
+          <ul>
+            <li><b>FileVault 2</b>: cifra todo el disco con AES-256</li>
+            <li><b>Secure Enclave</b>: chip dedicado para claves y Touch ID / Face ID</li>
+          </ul>
+          <ul>
+            <li><b>Sandboxing</b>: cada app vive en su "cajita" aislada</li>
+            <li><b>Privacy Report</b>: avisa si una app intenta acceder a cámara o micrófono</li>
+          </ul>
+        </div>
+        <div class="highlight">
+          🏆 <b>Dato clave:</b> macOS tiene prácticamente <b>0 virus activos en circulación</b> comparado con Windows (que tiene más del 95% del malware mundial). La combinación de hardware + software propietario cierra la mayoría de vectores de ataque.
+        </div>
+      </div>
+
+      <!-- LICENCIAMIENTO -->
+      <div class="card c-lic full">
+        <div class="sec-title">
+          <div class="bubble">📜</div> Licenciamiento
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+          <ul>
+            <li>Licencia <b>propietaria</b> de Apple Inc.</li>
+            <li>macOS Sequoia es <b>GRATIS</b> para cualquier Mac compatible</li>
+            <li>Solo puede instalarse en hardware Apple (por contrato de licencia EULA)</li>
+            <li>El kernel Darwin (base de macOS) sí es <b>código abierto</b> en GitHub</li>
+          </ul>
+          <ul>
+            <li>No hay versión de pago separada (incluido en el Mac)</li>
+            <li>Las apps del sistema (Safari, Mail, etc.) son gratuitas</li>
+            <li>Hackintosh (instalarlo en PC) viola la licencia y está prohibido</li>
+            <li>Actualizaciones gratuitas de por vida mientras el hardware sea compatible</li>
+          </ul>
+        </div>
+      </div>
+
+    </div><!-- end main-grid -->
+
+    <!-- PARTE PRÁCTICA -->
+    <div class="practical">
+      <div class="prac-title">🎯 Parte Práctica</div>
+      <div class="prac-grid">
+
+        <div class="prac-card">
+          <h4>👤 ¿Para qué usuario es mejor?</h4>
+          <ul>
+            <li>Diseñadores gráficos (Figma, Adobe)</li>
+            <li>Desarrolladores iOS/macOS (Xcode solo corre en Mac)</li>
+            <li>Productores de música (Logic Pro)</li>
+            <li>Editores de video (Final Cut Pro)</li>
+            <li>Estudiantes universitarios creativos</li>
+            <li>Profesionales que necesitan confiabilidad</li>
+          </ul>
+        </div>
+
+        <div class="prac-card">
+          <h4>✅ Ventajas reales</h4>
+          <ul>
+            <li>Integración perfecta iPhone + iPad + Mac</li>
+            <li>Batería increíble en MacBook (hasta 22h)</li>
+            <li>Casi no necesita antivirus</li>
+            <li>Actualizaciones rápidas y sin drama</li>
+            <li>Rendimiento brutal con Apple Silicon</li>
+            <li>Diseño consistente y sin virus molestos</li>
+            <li>Soporte técnico de Apple Store</li>
+          </ul>
+        </div>
+
+        <div class="prac-card">
+          <h4>❌ Desventajas reales</h4>
+          <ul>
+            <li>Hardware caro (MacBook desde $1.000 USD)</li>
+            <li>Poca personalización comparado con Linux</li>
+            <li>Menos juegos disponibles que Windows</li>
+            <li>No puedes armarte tu propio "Mac"</li>
+            <li>Algunas apps empresariales solo en Windows</li>
+            <li>Difícil cambiar componentes (RAM soldada)</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- EMPRESAS QUE LO USAN -->
+    <div class="companies">
+      <div class="sec-title">
+        <div class="bubble">🏢</div> Empresas y sectores donde se usa macOS
+      </div>
+      <div class="comp-pills">
+        <div class="pill">🎨 Agencias de diseño</div>
+        <div class="pill">🎬 Hollywood / producción de video</div>
+        <div class="pill">🎵 Industria musical</div>
+        <div class="pill">💻 Startups tech (Silicon Valley)</div>
+        <div class="pill">🏥 Clínicas y hospitales (EHR)</div>
+        <div class="pill">🎓 Universidades (MIT, Stanford)</div>
+        <div class="pill">📰 Medios de comunicación</div>
+        <div class="pill">💼 Consultoras como Deloitte, McKinsey</div>
+        <div class="pill">🚀 NASA (ingeniería y diseño)</div>
+        <div class="pill">🏦 Banca de inversión (Goldman Sachs)</div>
+        <div class="pill">🛍️ Empresas de e-commerce</div>
+        <div class="pill">⚕️ Investigación científica</div>
+      </div>
+    </div>
+
+    <!-- VS OTROS SO -->
+    <p style="font-family:'Fredoka One',cursive; font-size:1.2rem; color:#1e1b4b; margin-bottom:12px; text-align:center;">⚔️ macOS vs. la competencia</p>
+    <div class="vs-grid">
+      <div class="vs-card vs-mac">
+        <div class="vs-icon">🍎</div>
+        <h4>macOS Sequoia</h4>
+        <p>Seguridad máxima, ecosistema Apple, diseño premium, rendimiento eficiente. Ideal para creativos y devs.</p>
+      </div>
+      <div class="vs-card vs-win">
+        <div class="vs-icon">🪟</div>
+        <h4>Windows 11</h4>
+        <p>Más compatible con software empresarial y juegos. Más barato de entrada, pero más vulnerable a malware.</p>
+      </div>
+      <div class="vs-card vs-lin">
+        <div class="vs-icon">🐧</div>
+        <h4>Linux (Ubuntu)</h4>
+        <p>Totalmente gratuito y personalizable. Perfecto para servidores y developers avanzados, pero curva de aprendizaje alta.</p>
+      </div>
+    </div>
+
+    <!-- NOVEDAD SEQUOIA -->
+    <div class="card" style="background: linear-gradient(135deg,#faf5ff,#eff6ff); border: 2.5px solid #818cf8; margin-bottom: 18px;">
+      <div class="sec-title" style="color:#4f46e5;">
+        <div class="bubble" style="background:#6366f1; color:white;">🆕</div> ¿Qué tiene de nuevo Sequoia?
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <ul style="list-style:none; font-size:0.88rem; color:#374151; line-height:1.8;">
+          <li>🪞 <b>iPhone Mirroring</b>: controlar tu iPhone desde el Mac</li>
+          <li>🪟 <b>Window Tiling</b>: organizar ventanas como Windows Snap</li>
+          <li>🎮 <b>Game Mode</b>: prioriza CPU/GPU para juegos</li>
+        </ul>
+        <ul style="list-style:none; font-size:0.88rem; color:#374151; line-height:1.8;">
+          <li>🤖 <b>Apple Intelligence</b>: IA integrada en todo el sistema</li>
+          <li>📱 Mejor integración con <b>iOS 18</b></li>
+          <li>🔒 Passwords app para gestionar contraseñas</li>
+        </ul>
+      </div>
+    </div>
+
+  </div><!-- end body -->
+
+  <div class="footer">
+    Infografía elaborada por estudiantes · Asignatura de Sistemas Operativos · 2025 &nbsp;|&nbsp; <b>macOS Sequoia © Apple Inc.</b>
+  </div>
+
+</div>
+</body>
+</html>
